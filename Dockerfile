@@ -2,8 +2,8 @@
 
 ARG BASE_IMAGE=nvidia/cuda:12.9.0-base-ubuntu24.04@sha256:48e21b10467354655f5073c05eebdeaac9818c6b40d70f334f7ad2df000463d8
 ARG UV_IMAGE=ghcr.io/astral-sh/uv:0.13.9@sha256:d3b601f0c7b118bc1753febf7c41cc80981df678445e0254284eecf84db79a7d
-# most recent 3.11 patch release available in uv 0.13.9
-ARG PYTHON_VERSION=3.11.18
+# 3.12 required for anndata and pandas compatibility
+ARG PYTHON_VERSION=3.12.16
 
 # use as copy source only
 FROM ${UV_IMAGE} AS uv
@@ -48,6 +48,12 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 # 2) HEST itself, installed non-editable so the venv is self-contained
 COPY pyproject.toml uv.lock ./
 COPY src ./src
+
+# These need to be preserved when running, so save to /opt. HEST find both
+# through get_path_relative(__file__, '../../models/...') (src/hest/autoalign.py:203)
+# packages are installed at /opt/venv/lib/python3.12/site-packages/hest
+COPY models /opt/venv/lib/python3.12/models
+COPY assets /opt/venv/lib/python3.12/assets
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --no-editable --extra gpu
 

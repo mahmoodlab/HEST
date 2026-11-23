@@ -11,6 +11,8 @@ config
 tests/output_tests
 HEST/
 docs/_build
+*.swo
+*.swp
 
 results
 atlas

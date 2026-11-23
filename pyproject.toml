@@ -10,6 +10,7 @@ authors = [
   { name="Guillaume Jaume", email="guillaume.jaume@unil.ch" },
 ]                            
 dependencies = [
+    "anndata >= 0.13",
     "ultralytics >= 8.2.4",
     "pyvips >= 2.2.3",
     "scanpy >= 1.10.1",
@@ -29,12 +30,12 @@ dependencies = [
     "trident @ git+https://github.com/mahmoodlab/TRIDENT.git"
 ]
 
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 
 [tool.uv]
-# Only resolve for the container target: Linux x86_64, Python 3.11.
+# Only resolve for the container target: Linux x86_64, Python 3.12.
 environments = [
-    "sys_platform == 'linux' and platform_machine == 'x86_64' and python_version == '3.11'",
+    "sys_platform == 'linux' and platform_machine == 'x86_64' and python_version == '3.12'",
 ]
 
 [tool.uv.sources]

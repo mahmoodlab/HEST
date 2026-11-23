@@ -1,8 +1,10 @@
 # Exclude all files by default
 *
 
-# include in build context
-!uv.lock
-!pyproject.toml
+# include in build context manually to prevent large files being added
+!assets
+!models
 !src
 !LICENSE.md
+!pyproject.toml
+!uv.lock
